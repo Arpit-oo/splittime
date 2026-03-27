@@ -1,0 +1,1464 @@
+@import url("https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Playfair+Display:ital@1&family=Share+Tech+Mono&family=Space+Grotesk:wght@300;400;500;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  --eva-text-primary: #e2e8f0;
+  --eva-accent: #6b46c1;
+  --eva-accent-alt: #4c51bf;
+  --eva-panel-bg: rgba(0, 0, 0, 0.1);
+  --eva-panel-border: rgba(76, 81, 191, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+#root {
+  position: relative;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--eva-text-primary);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.03;
+  mix-blend-mode: soft-light;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(178, 141, 255, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(125, 249, 255, 0.05), transparent 42%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.03;
+  background: radial-gradient(circle at 50% 40%, rgba(178, 141, 255, 0.16), transparent 50%);
+}
+
+.timesplit-shell {
+  position: relative;
+  min-height: 100svh;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 1;
+}
+
+.dither-global-bg {
+  background: #03030d;
+}
+
+.crt-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.timesplit-shell::before,
+.timesplit-shell::after {
+  content: none;
+}
+
+.screen-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.app-view {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding-top: 56px;
+}
+
+.screen {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 36px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background-color: var(--eva-panel-bg);
+  backdrop-filter: blur(3px);
+  border: 1px solid var(--eva-panel-border);
+}
+
+.brand {
+  margin: 0;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--eva-text-primary);
+}
+
+.mode-label {
+  margin: 0;
+  font-size: 0.72rem;
+  opacity: 1;
+  color: var(--eva-accent-alt);
+  font-weight: 700;
+}
+
+.screen-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.timer-body {
+  width: min(980px, 100%);
+  margin: 20px auto 0;
+  padding: 28px 20px;
+  background-color: var(--eva-panel-bg);
+  backdrop-filter: blur(3px);
+  border: 1px solid var(--eva-panel-border);
+}
+
+.subtitle {
+  margin: 0 0 12px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+  opacity: 1;
+  color: var(--eva-accent);
+  font-weight: 700;
+}
+
+.focus-time {
+  margin: 0 0 28px;
+  font-family: "Share Tech Mono", "Space Mono", "Fira Code", "Courier New", monospace;
+  font-weight: 800;
+  font-size: clamp(5.4rem, 23vw, 17rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--eva-text-primary);
+  mix-blend-mode: difference;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.peace-title {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(4.2rem, 18vw, 12rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+  color: var(--eva-text-primary);
+  mix-blend-mode: difference;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.distressed-peace,
+.distressed-focus {
+  background: none;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+  mask-image: none;
+}
+
+.break-time {
+  margin: 14px 0 30px;
+  font-size: clamp(2.7rem, 9vw, 5.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--eva-text-primary);
+  font-family: "Space Mono", "Fira Code", "Courier New", monospace;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.ts-btn {
+  border: 1px solid #ffffff;
+  background: #000000;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-weight: 700;
+  font-size: 0.74rem;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.ts-btn:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0);
+  background: var(--eva-accent);
+  color: #0a0a0a;
+}
+
+.ts-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ts-btn-muted {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.task-panel {
+  width: min(760px, 100%);
+  margin-top: 28px;
+  border: 1px solid var(--eva-panel-border);
+  padding: 16px;
+  text-align: left;
+  background: var(--eva-panel-bg);
+  backdrop-filter: blur(3px);
+}
+
+.task-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.task-kicker,
+.task-meta {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  opacity: 1;
+  color: var(--eva-accent-alt);
+  font-weight: 700;
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.task-input {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  height: 44px;
+  padding: 0 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.task-input::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.task-input:focus {
+  outline: none;
+  border-color: #ffffff;
+}
+
+.task-add-btn {
+  min-width: 88px;
+  height: 44px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.task-check-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.task-check {
+  width: 15px;
+  height: 15px;
+  accent-color: #ffffff;
+}
+
+.task-text {
+  display: inline-block;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-text-done {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.task-remove {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.task-remove:hover {
+  color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .screen {
+    padding: 36px 40px 44px;
+  }
+
+  .brand {
+    font-size: 1.05rem;
+  }
+
+  .mode-label {
+    font-size: 0.78rem;
+  }
+
+  .ts-btn {
+    min-width: 170px;
+    padding: 16px 26px;
+  }
+
+  .task-panel {
+    margin-top: 34px;
+    padding: 18px;
+  }
+}
+
+/* App Navigation */
+.app-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  gap: 0;
+  background: var(--eva-panel-bg);
+  backdrop-filter: blur(3px);
+  border-bottom: 1px solid var(--eva-panel-border);
+  padding: 0;
+  margin: 0;
+}
+
+.app-nav-btn {
+  flex: 1;
+  min-height: 54px;
+  padding: 0 12px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--eva-text-primary);
+  background: rgba(5, 5, 15, 0.12);
+  border: 1px solid rgba(77, 255, 255, 0.12);
+  border-right-width: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-nav-btn:last-child {
+  border-right-width: 1px;
+}
+
+.app-nav-btn:hover {
+  background: rgba(77, 255, 255, 0.14);
+}
+
+.app-nav-btn-active {
+  background: rgba(77, 255, 255, 0.14);
+  color: var(--eva-accent);
+  box-shadow: inset 0 3px 0 var(--eva-accent);
+}
+
+/* Calendar View */
+.calendar-view {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  padding-top: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.calendar-screen {
+  width: 100%;
+  min-height: calc(100svh - 56px);
+  margin: 0;
+  padding: 0;
+}
+
+.calendar-screen .screen-body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+
+.calendar-shell {
+  width: 100%;
+  height: calc(100svh - 56px);
+  max-height: calc(100svh - 56px);
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--eva-panel-border);
+  background:
+    linear-gradient(120deg, rgba(7, 6, 24, 0.82), rgba(10, 8, 30, 0.72));
+  background-size: cover;
+  box-shadow: none;
+  padding: 0;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-shell::before,
+.calendar-shell::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.calendar-shell::before {
+  inset: 0;
+  background-image: linear-gradient(to right, transparent 39%, rgba(255, 255, 255, 0.06) 40%, transparent 41%);
+  opacity: 0.8;
+}
+
+.calendar-shell::after {
+  inset: 0;
+  border: 0;
+  mix-blend-mode: soft-light;
+}
+
+/* Topline removed - using app-level nav instead */
+
+.calendar-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 16px 12px;
+}
+
+.calendar-hero-title {
+  margin: 0;
+  border-left: 5px solid var(--eva-text-primary);
+  padding-left: 12px;
+  text-transform: uppercase;
+  font-family: "Share Tech Mono", "Space Grotesk", sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.95;
+  font-size: clamp(2.4rem, 8.4vw, 6.5rem);
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  mix-blend-mode: difference;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.calendar-month-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 0 0 10px;
+}
+
+.calendar-month-kicker {
+  margin: 0;
+  color: var(--eva-accent);
+  letter-spacing: 0.2em;
+  font-size: 0.94rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.app-nav-btn-active,
+.day-deadline-badge,
+.streak-number,
+.status-fill-sync {
+  filter: none;
+}
+
+.calendar-nav-group {
+  display: flex;
+  gap: 6px;
+}
+
+.calendar-nav-btn {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  color: #e8edf3;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.calendar-nav-btn:hover {
+  background: var(--eva-accent);
+  color: #0b0b0b;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 10px 16px 14px;
+  position: relative;
+  z-index: 1;
+  background-color: var(--eva-panel-bg);
+  backdrop-filter: blur(3px);
+  border: 1px solid var(--eva-panel-border);
+}
+
+.calendar-day-header {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--eva-text-primary);
+  text-transform: uppercase;
+  text-align: center;
+  padding: 7px 0;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+.calendar-day {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0;
+  padding: 10px;
+  background: rgba(24, 18, 14, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0;
+  font-size: 0.7rem;
+  position: relative;
+  cursor: default;
+  overflow: hidden;
+}
+
+.calendar-day.empty {
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.calendar-day.has-log {
+  background: rgba(244, 244, 244, 0.92);
+  color: #080808;
+}
+
+.calendar-day.day-peak {
+  background: linear-gradient(160deg, rgba(77, 255, 255, 0.7), rgba(32, 109, 130, 0.82));
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 6px 6px 0 0 #ffffff;
+}
+
+.calendar-day.day-selected {
+  border: 2px solid var(--eva-accent);
+  box-shadow: inset 0 0 0 1px var(--eva-accent);
+}
+
+.day-deadline-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: var(--eva-accent);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.04em;
+}
+
+.day-number {
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: "Space Mono", "Fira Code", "Courier New", monospace;
+  color: rgba(255, 255, 255, 0.44);
+  width: 100%;
+  text-align: left;
+  padding-left: 0;
+  letter-spacing: -0.01em;
+}
+
+.calendar-day.has-log .day-number {
+  color: #121212;
+}
+
+.calendar-day.day-peak .day-number {
+  color: #ffffff;
+  font-style: italic;
+}
+
+.calendar-day.empty .day-number {
+  color: transparent;
+}
+
+.day-log {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(0, 0, 0, 0.28);
+  font-size: 0.55rem;
+  color: inherit;
+}
+
+.log-hours {
+  font-weight: 700;
+  color: inherit;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.log-tasks {
+  font-size: 0.5rem;
+  color: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+}
+
+.log-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-size: 0.48rem;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  padding: 2px 4px;
+  text-transform: uppercase;
+}
+
+.day-log-empty {
+  opacity: 0.58;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Day Detail Modal */
+.day-detail-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.day-detail-content {
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0;
+  width: 100%;
+  max-width: 480px;
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.day-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  gap: 12px;
+}
+
+.day-detail-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.day-detail-close {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-size: 1rem;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.day-detail-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--eva-accent);
+}
+
+.day-detail-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.day-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day-detail-section h4 {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--eva-accent);
+}
+
+.day-detail-log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.log-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.log-value {
+  font-weight: 600;
+  color: var(--eva-accent);
+}
+
+.day-detail-empty {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+}
+
+.day-detail-deadlines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.day-deadline-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.8rem;
+}
+
+.day-deadline-item.done {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.day-deadline-toggle {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--eva-accent);
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-deadline-toggle:hover {
+  background: rgba(77, 255, 255, 0.14);
+}
+
+.day-deadline-title {
+  flex: 1;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.day-deadline-remove {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.day-deadline-remove:hover {
+  background: rgba(255, 0, 0, 0.2);
+  border-color: #ff6666;
+  color: #ff6666;
+}
+
+.day-detail-form {
+  display: flex;
+  gap: 8px;
+}
+
+.day-detail-form .tool-input {
+  flex: 1;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.day-detail-form .tool-input:focus {
+  outline: none;
+  border-color: var(--eva-accent);
+  background: rgba(77, 255, 255, 0.12);
+}
+
+.day-detail-form .tool-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.day-detail-form .tool-button {
+  padding: 8px 16px;
+  white-space: nowrap;
+}
+
+.calendar-stats-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+
+.calendar-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 16px 14px;
+}
+
+.tool-panel {
+  border: 1px solid var(--eva-panel-border);
+  background: var(--eva-panel-bg);
+  backdrop-filter: blur(3px);
+  padding: 12px;
+}
+
+.tool-title {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.tool-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.deadlines-form {
+  grid-template-columns: 1fr auto;
+}
+
+.tool-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tool-label-wide {
+  grid-column: 1 / -1;
+}
+
+.tool-input {
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  padding: 0 9px;
+  font-size: 0.74rem;
+}
+
+.tool-input:focus {
+  outline: none;
+  border-color: var(--eva-accent);
+}
+
+.tool-button {
+  height: 36px;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  background: #000000;
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: 0.1em;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tool-button:hover {
+  background: var(--eva-accent);
+  color: #080808;
+}
+
+.deadline-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 196px;
+  overflow: auto;
+}
+
+.deadline-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 6px;
+}
+
+.deadline-row-done {
+  opacity: 0.52;
+}
+
+.deadline-toggle,
+.deadline-remove {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 0.74rem;
+}
+
+.deadline-meta {
+  min-width: 0;
+}
+
+.deadline-title,
+.deadline-date {
+  margin: 0;
+}
+
+.deadline-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.deadline-date {
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.68);
+  letter-spacing: 0.08em;
+}
+
+.deadline-empty {
+  border: 1px dashed rgba(255, 255, 255, 0.26);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding: 10px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.stats-panel {
+  border: 1px solid var(--eva-panel-border);
+  background: var(--eva-panel-bg);
+  backdrop-filter: blur(3px);
+  padding: 12px;
+  min-height: 132px;
+}
+
+.stats-panel-total {
+  background: var(--eva-panel-bg);
+  color: #ffffff;
+  border-color: var(--eva-panel-border);
+}
+
+.stats-panel-status {
+  background: var(--eva-panel-bg);
+  color: #ffffff;
+}
+
+.stats-panel-streak {
+  background: var(--eva-panel-bg);
+  color: #ffffff;
+}
+
+.stats-title {
+  margin: 0 0 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stats-title-ital {
+  font-style: italic;
+}
+
+.stats-big {
+  margin: 0;
+  font-size: 3.2rem;
+  line-height: 0.94;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--eva-text-primary);
+  font-family: "Share Tech Mono", "Space Mono", "Fira Code", "Courier New", monospace;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.stats-meta-row {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 2px solid rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 4px;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.status-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.status-bar-fill {
+  height: 100%;
+}
+
+.status-fill-sync {
+  background: var(--eva-accent);
+}
+
+.status-fill-buffer {
+  background: var(--eva-accent-alt);
+}
+
+.streak-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.streak-number {
+  font-size: 4rem;
+  line-height: 1;
+  font-weight: 900;
+  color: var(--eva-accent);
+  font-family: "Share Tech Mono", "Space Mono", "Fira Code", "Courier New", monospace;
+}
+
+.streak-label {
+  font-size: 1rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Sessions View */
+.sessions-body {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  justify-content: flex-start;
+  padding-top: 26px;
+}
+
+.sessions-title {
+  margin: 0 0 18px;
+  font-family: "Share Tech Mono", "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  font-weight: 800;
+  mix-blend-mode: difference;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.sessions-panel {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(76, 81, 191, 0.28);
+  padding: 14px;
+}
+
+.sessions-list {
+  list-style: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--eva-panel-border);
+  background-color: var(--eva-panel-bg);
+  backdrop-filter: blur(3px);
+}
+
+.sessions-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sessions-row:last-child {
+  border-bottom: 0;
+}
+
+.sessions-date,
+.sessions-meta {
+  margin: 0;
+}
+
+.sessions-empty {
+  padding: 24px;
+  text-align: center;
+  opacity: 0.66;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Profile View */
+.profile-body {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  justify-content: flex-start;
+  padding-top: 26px;
+  gap: 16px;
+}
+
+.profile-hero {
+  width: 100%;
+  border: 1px solid var(--eva-panel-border);
+  padding: 18px;
+  background: var(--eva-panel-bg);
+  backdrop-filter: blur(3px);
+  text-align: left;
+}
+
+.profile-kicker,
+.profile-subtitle {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.profile-kicker {
+  font-size: 0.66rem;
+  color: var(--eva-accent);
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.profile-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-style: italic;
+  line-height: 0.95;
+  color: #ffffff;
+  font-weight: 800;
+  mix-blend-mode: difference;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.profile-subtitle {
+  margin-top: 10px;
+  font-size: 0.64rem;
+  opacity: 0.76;
+}
+
+.profile-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.profile-card {
+  border: 1px solid var(--eva-panel-border);
+  background: var(--eva-panel-bg);
+  backdrop-filter: blur(3px);
+  padding: 14px;
+}
+
+.profile-card-label,
+.profile-card-value {
+  margin: 0;
+}
+
+.profile-card-label {
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.profile-card-value {
+  margin-top: 8px;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  line-height: 0.92;
+  color: var(--eva-text-primary);
+  font-weight: 800;
+  font-family: "Space Mono", "Fira Code", "Courier New", monospace;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.profile-deadline-card {
+  width: 100%;
+  border: 1px solid var(--eva-panel-border);
+  background: var(--eva-panel-bg);
+  backdrop-filter: blur(3px);
+  padding: 14px;
+  text-align: left;
+}
+
+.profile-deadline-title,
+.profile-deadline-date,
+.profile-deadline-empty {
+  margin: 0;
+}
+
+.profile-deadline-title {
+  margin-top: 8px;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.profile-deadline-date {
+  margin-top: 6px;
+  color: var(--eva-accent-alt);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.profile-deadline-empty {
+  margin-top: 8px;
+  opacity: 0.7;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 980px) {
+  .calendar-shell {
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .calendar-hero-title {
+    font-size: clamp(2.4rem, 11vw, 4.4rem);
+  }
+
+  .calendar-month-kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .calendar-day-header:nth-child(n + 5) {
+    display: none;
+  }
+
+  .calendar-stats-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-nav-btn {
+    min-height: 48px;
+    font-size: 0.7rem;
+    padding: 0 6px;
+  }
+
+  .app-view {
+    padding-top: 50px;
+  }
+
+  .calendar-shell {
+    min-height: calc(100svh - 50px);
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .tool-form,
+  .deadlines-form {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-day-header {
+    display: none;
+  }
+
+  .calendar-day {
+    min-height: 96px;
+  }
+
+  .day-number {
+    font-size: 1.35rem;
+  }
+
+  .stats-big {
+    font-size: 2.4rem;
+  }
+
+  .streak-number {
+    font-size: 3rem;
+  }
+
+  .sessions-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
